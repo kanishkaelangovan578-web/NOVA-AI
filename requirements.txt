@@ -1,0 +1,6 @@
+
+streamlit>=1.38.0
+transformers==4.48.3
+accelerate>=0.26.0
+safetensors
+python-dotenv
