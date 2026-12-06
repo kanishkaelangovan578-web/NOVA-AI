@@ -14,7 +14,6 @@ from config import (
 )
 
 from chatbot.model_loader import load_chatbot_model
-
 from chatbot.response_generator import generate_response
 
 from utils.chat_history import (
@@ -36,9 +35,8 @@ st.set_page_config(
     page_title="NOVA AI | Intelligent Workspace",
     page_icon="✦",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
-
 
 PAGES = [
     "Workspace",
@@ -50,286 +48,26 @@ PAGES = [
 
 
 # =========================================================
-# PROFESSIONAL DASHBOARD DESIGN
-# =========================================================
-
-CSS = """
-<style>
-
-:root {
-    --nova-bg: #0B1220;
-    --nova-panel: #111E2E;
-    --nova-card: #15263A;
-    --nova-teal: #22D3C5;
-    --nova-coral: #FF8A65;
-    --nova-white: #F5F7FA;
-    --nova-muted: #94A8BA;
-}
-
-.stApp {
-    background: var(--nova-bg);
-    color: var(--nova-white);
-}
-
-.block-container {
-    max-width: 1480px;
-    padding-top: 1.2rem;
-    padding-bottom: 3rem;
-}
-
-header[data-testid="stHeader"] {
-    background: transparent;
-}
-
-footer,
-#MainMenu {
-    visibility: hidden;
-}
-
-section[data-testid="stSidebar"] {
-    background: #0E1B2B;
-    border-right: 1px solid rgba(148,168,186,.15);
-}
-
-section[data-testid="stSidebar"] > div {
-    padding-top: 1.4rem;
-}
-
-.brand {
-    font-size: 29px;
-    font-weight: 850;
-    letter-spacing: -1px;
-    color: #F5F7FA;
-}
-
-.brand-symbol {
-    color: #22D3C5;
-}
-
-.brand-subtitle {
-    color: #8298AB;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: 2.2px;
-    margin-top: 5px;
-}
-
-.hero {
-    padding: 25px 0;
-}
-
-.hero-label {
-    color: #22D3C5;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.hero-title {
-    font-size: clamp(34px,4vw,49px);
-    line-height: 1.12;
-    font-weight: 850;
-    letter-spacing: -1.8px;
-    color: #F5F7FA;
-    margin-top: 15px;
-}
-
-.hero-accent {
-    color: #22D3C5;
-}
-
-.hero-description {
-    color: #94A8BA;
-    font-size: 14px;
-    line-height: 1.8;
-    max-width: 690px;
-    margin-top: 13px;
-}
-
-.status {
-    display: inline-block;
-    border: 1px solid rgba(34,211,197,.3);
-    background: rgba(34,211,197,.08);
-    padding: 7px 11px;
-    border-radius: 7px;
-    color: #22D3C5;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.metric-card {
-    background: #111E2E;
-    border: 1px solid rgba(148,168,186,.14);
-    border-radius: 13px;
-    padding: 18px;
-    min-height: 115px;
-}
-
-.metric-icon {
-    font-size: 19px;
-    margin-bottom: 10px;
-}
-
-.metric-label {
-    font-size: 10px;
-    color: #94A8BA;
-    font-weight: 750;
-    letter-spacing: 1px;
-}
-
-.metric-value {
-    font-size: 27px;
-    color: #F5F7FA;
-    font-weight: 800;
-    margin-top: 7px;
-}
-
-.feature-card {
-    background: #111E2E;
-    border: 1px solid rgba(148,168,186,.14);
-    border-radius: 13px;
-    padding: 21px;
-    min-height: 145px;
-}
-
-.feature-icon {
-    font-size: 24px;
-    margin-bottom: 12px;
-}
-
-.feature-title {
-    color: #F5F7FA;
-    font-size: 15px;
-    font-weight: 750;
-    margin-bottom: 8px;
-}
-
-.feature-description {
-    color: #94A8BA;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.section-title {
-    font-size: 21px;
-    color: #F5F7FA;
-    font-weight: 800;
-    letter-spacing: -.4px;
-}
-
-.section-description {
-    color: #8298AB;
-    font-size: 12px;
-    margin-top: 5px;
-    margin-bottom: 18px;
-}
-
-.stButton > button {
-    background: #15263A;
-    border: 1px solid rgba(148,168,186,.2);
-    border-radius: 9px;
-    color: #EAF2F8;
-    font-size: 13px;
-    font-weight: 650;
-    min-height: 41px;
-    transition: .2s ease;
-}
-
-.stButton > button:hover {
-    background: rgba(34,211,197,.12);
-    border-color: #22D3C5;
-    color: #22D3C5;
-}
-
-.stButton > button[kind="primary"] {
-    background: #22D3C5;
-    border: 1px solid #22D3C5;
-    color: #071A20;
-    font-weight: 800;
-}
-
-.stButton > button[kind="primary"]:hover {
-    background: #17BEB1;
-    border-color: #17BEB1;
-    color: #071A20;
-}
-
-.stTextInput input,
-.stTextArea textarea,
-.stChatInput textarea,
-div[data-baseweb="select"] > div {
-    background: #111E2E !important;
-    color: #F5F7FA !important;
-    border-color: rgba(148,168,186,.22) !important;
-    border-radius: 9px !important;
-}
-
-.stTextInput input:focus,
-.stTextArea textarea:focus {
-    border-color: #22D3C5 !important;
-    box-shadow: 0 0 0 1px #22D3C5 !important;
-}
-
-div[data-testid="stChatMessage"] {
-    background: #111E2E;
-    border: 1px solid rgba(148,168,186,.13);
-    border-radius: 13px;
-    padding: 14px;
-    margin-bottom: 11px;
-}
-
-hr {
-    border-color: rgba(148,168,186,.14);
-}
-
-.sidebar-model {
-    background: #111E2E;
-    border: 1px solid rgba(34,211,197,.2);
-    border-radius: 10px;
-    padding: 14px;
-    margin-top: 15px;
-}
-
-.sidebar-model-label {
-    color: #22D3C5;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.sidebar-model-name {
-    color: #F5F7FA;
-    font-size: 14px;
-    font-weight: 750;
-    margin-top: 8px;
-}
-
-.sidebar-model-info {
-    color: #8298AB;
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.nova-footer {
-    text-align: center;
-    color: #657D91;
-    font-size: 10px;
-    letter-spacing: 1.4px;
-    padding-top: 30px;
-}
-
-</style>
-"""
-
-st.html(dedent(CSS))
-
-
-# =========================================================
 # SESSION INITIALIZATION
 # =========================================================
 
 initialize_chat()
+
+defaults = {
+    "page": "Workspace",
+    "pending_prompt": None,
+    "total_requests": 0,
+    "generation_max_tokens": MAX_NEW_TOKENS,
+    "generation_temperature": TEMPERATURE,
+    "generation_top_p": TOP_P,
+    "code_form_error": "",
+    "knowledge_form_error": "",
+    "nova_model_loaded": False
+}
+
+for key, value in defaults.items():
+    if key not in st.session_state:
+        st.session_state[key] = value
 
 
 # =========================================================
@@ -337,86 +75,48 @@ initialize_chat()
 # =========================================================
 
 def navigate_to(page):
-
     st.session_state.page = page
-
-    st.session_state.sidebar_navigation = page
-
-    st.session_state.top_navigation = page
-
-
-def sidebar_changed():
-
-    selected = st.session_state.sidebar_navigation
-
-    navigate_to(selected)
-
-
-def top_changed():
-
-    selected = st.session_state.top_navigation
-
-    navigate_to(selected)
 
 
 def start_new_chat():
-
     new_chat()
-
-    navigate_to("Workspace")
+    st.session_state.page = "Workspace"
 
 
 def queue_prompt(prompt):
-
     st.session_state.pending_prompt = prompt
-
-    navigate_to("Workspace")
+    st.session_state.page = "Workspace"
 
 
 def open_saved_chat(conversation_id):
-
     load_conversation(conversation_id)
-
-    navigate_to("Workspace")
+    st.session_state.page = "Workspace"
 
 
 def remove_saved_chat(conversation_id):
-
     delete_conversation(conversation_id)
 
 
 def restore_generation_defaults():
-
     st.session_state.generation_max_tokens = MAX_NEW_TOKENS
-
     st.session_state.generation_temperature = TEMPERATURE
-
     st.session_state.generation_top_p = TOP_P
 
 
+# =========================================================
+# FORM CALLBACKS
+# =========================================================
+
 def submit_code_studio_request():
 
-    language = st.session_state.get(
-        "code_language",
-        "Python"
-    )
-
-    task = st.session_state.get(
-        "code_task",
-        "Write code"
-    )
-
-    code_text = st.session_state.get(
-        "code_input",
-        ""
-    )
+    language = st.session_state.get("code_language", "Python")
+    task = st.session_state.get("code_task", "Write code")
+    code_text = st.session_state.get("code_input", "")
 
     if not code_text.strip():
-
         st.session_state.code_form_error = (
             "Enter your code or requirements first."
         )
-
         return
 
     st.session_state.code_form_error = ""
@@ -435,22 +135,17 @@ Explain the important parts clearly.
 If debugging, identify the likely error and show corrected code.
 """
 
-    navigate_to("Workspace")
+    st.session_state.page = "Workspace"
 
 
 def submit_knowledge_request():
 
     custom_topic = st.session_state.get(
-        "custom_learning_topic",
-        ""
+        "custom_learning_topic", ""
     ).strip()
 
     if not custom_topic:
-
-        st.session_state.knowledge_form_error = (
-            "Enter a topic first."
-        )
-
+        st.session_state.knowledge_form_error = "Enter a topic first."
         return
 
     st.session_state.knowledge_form_error = ""
@@ -460,15 +155,255 @@ def submit_knowledge_request():
         "starting with the basics and including examples."
     )
 
-    navigate_to("Workspace")
+    st.session_state.page = "Workspace"
 
 
 # =========================================================
-# DISPLAY FUNCTIONS
+# NOVA AI PROFESSIONAL DESIGN
+# NAVY + ELECTRIC TEAL ONLY
+# =========================================================
+
+CSS = """
+<style>
+
+:root {
+    --nova-bg: #0B1220;
+    --nova-panel: #111E2E;
+    --nova-card: #15263A;
+    --nova-teal: #22D3C5;
+    --nova-white: #F5F7FA;
+    --nova-muted: #94A8BA;
+}
+
+/* MAIN APPLICATION */
+
+.stApp {
+    background: var(--nova-bg);
+    color: var(--nova-white);
+}
+
+.block-container {
+    max-width: 1480px;
+    padding-top: 1.2rem;
+    padding-bottom: 3rem;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* NAVIGATION BUTTONS */
+
+.stButton button {
+    cursor: pointer;
+    background: var(--nova-card);
+    border: 1px solid rgba(148,168,186,0.2);
+    border-radius: 9px;
+    color: var(--nova-white);
+    font-size: 13px;
+    font-weight: 650;
+    min-height: 41px;
+}
+
+.stButton button[kind="primary"] {
+    background: var(--nova-teal);
+    border: 1px solid var(--nova-teal);
+    color: #071A20;
+    font-weight: 800;
+}
+
+.stButton button:hover {
+    background: rgba(34,211,197,0.12);
+    border-color: var(--nova-teal);
+    color: var(--nova-teal);
+}
+
+/* HERO SECTION */
+
+.hero {
+    padding: 25px 0 12px;
+}
+
+.hero-label {
+    color: var(--nova-teal);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-title {
+    font-size: clamp(34px,4vw,49px);
+    line-height: 1.12;
+    font-weight: 850;
+    letter-spacing: -1.8px;
+    color: var(--nova-white);
+    margin-top: 15px;
+}
+
+.hero-accent {
+    color: var(--nova-teal);
+}
+
+.hero-description {
+    color: var(--nova-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 690px;
+    margin-top: 13px;
+}
+
+/* NOVA BIO CARD */
+
+.bio-card {
+    background: rgba(34,211,197,0.08);
+    border: 1px solid rgba(34,211,197,0.24);
+    border-radius: 15px;
+    padding: 23px;
+    margin: 15px 0 22px;
+}
+
+.bio-label {
+    color: var(--nova-teal);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+}
+
+.bio-heading {
+    color: var(--nova-white);
+    font-size: 21px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.bio-description {
+    color: #B0C0CE;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 9px;
+}
+
+.bio-tagline {
+    color: var(--nova-teal);
+    font-size: 12px;
+    font-weight: 750;
+    margin-top: 13px;
+}
+
+/* METRIC CARDS */
+
+.metric-card {
+    background: var(--nova-panel);
+    border: 1px solid rgba(148,168,186,0.14);
+    border-radius: 13px;
+    padding: 18px;
+    min-height: 115px;
+}
+
+.metric-icon {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.metric-label {
+    font-size: 10px;
+    color: var(--nova-muted);
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.metric-value {
+    font-size: 27px;
+    color: var(--nova-white);
+    font-weight: 800;
+    margin-top: 7px;
+}
+
+/* FEATURE CARDS */
+
+.feature-card {
+    background: var(--nova-panel);
+    border: 1px solid rgba(148,168,186,0.14);
+    border-radius: 13px;
+    padding: 21px;
+    min-height: 145px;
+}
+
+.feature-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: var(--nova-teal);
+}
+
+.feature-title {
+    color: var(--nova-white);
+    font-size: 15px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.feature-description {
+    color: var(--nova-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+    font-size: 21px;
+    color: var(--nova-white);
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.section-description {
+    color: #8298AB;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-bottom: 18px;
+}
+
+/* CHAT MESSAGES */
+
+div[data-testid="stChatMessage"] {
+    background: var(--nova-panel);
+    border: 1px solid rgba(148,168,186,0.13);
+    border-radius: 13px;
+    padding: 14px;
+    margin-bottom: 11px;
+}
+
+/* FOOTER */
+
+.nova-footer {
+    text-align: center;
+    color: #8298AB;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    padding-top: 30px;
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: rgba(148,168,186,0.14);
+}
+
+</style>
+"""
+
+st.markdown(
+    dedent(CSS),
+    unsafe_allow_html=True
+)
+
+
+# =========================================================
+# DISPLAY HELPERS
 # =========================================================
 
 def render_html(content):
-
     st.html(dedent(content))
 
 
@@ -527,13 +462,42 @@ def feature_card(icon, title, description):
     """)
 
 
+def render_bio():
+
+    render_html("""
+    <div class="bio-card">
+
+        <div class="bio-label">
+            INTRODUCING NOVA AI
+        </div>
+
+        <div class="bio-heading">
+            Your Intelligent AI Assistant
+        </div>
+
+        <div class="bio-description">
+            NOVA AI is an AI-powered assistant designed to make
+            learning, exploring, programming and problem-solving
+            easier. Powered by Qwen 2.5, it helps you explore ideas,
+            understand technical concepts, generate code and get
+            assistance with everyday questions through one
+            intelligent workspace.
+        </div>
+
+        <div class="bio-tagline">
+            Think Smarter. Explore Further. Powered by NOVA AI.
+        </div>
+
+    </div>
+    """)
+
+
 # =========================================================
 # MODEL LOADING
 # =========================================================
 
 @st.cache_resource(show_spinner=False)
 def get_model():
-
     return load_chatbot_model()
 
 
@@ -549,15 +513,11 @@ def run_prompt(prompt):
     try:
 
         with st.spinner("Loading NOVA AI..."):
-
             tokenizer, model = get_model()
 
         st.session_state.nova_model_loaded = True
 
-        add_message(
-            "user",
-            prompt.strip()
-        )
+        add_message("user", prompt.strip())
 
         with st.spinner("NOVA is generating your response..."):
 
@@ -570,10 +530,7 @@ def run_prompt(prompt):
                 top_p=st.session_state.generation_top_p
             )
 
-        add_message(
-            "assistant",
-            answer
-        )
+        add_message("assistant", answer)
 
         save_current_conversation()
 
@@ -582,7 +539,6 @@ def run_prompt(prompt):
     except Exception as exc:
 
         st.error("NOVA AI could not complete this request.")
-
         st.exception(exc)
 
 
@@ -612,118 +568,38 @@ def render_chat():
     for message in st.session_state.messages:
 
         with st.chat_message(message["role"]):
-
             st.markdown(message["content"])
 
     prompt = st.chat_input("Message NOVA AI...")
 
     if prompt:
-
         run_prompt(prompt)
-
         st.rerun()
-
-
-# =========================================================
-# SIDEBAR
-# =========================================================
-
-with st.sidebar:
-
-    render_html("""
-    <div style="padding:8px 3px 25px;">
-
-        <div class="brand">
-            <span class="brand-symbol">✦</span> NOVA AI
-        </div>
-
-        <div class="brand-subtitle">
-            INTELLIGENT WORKSPACE
-        </div>
-
-    </div>
-    """)
-
-    st.markdown("#### MENU")
-
-    st.radio(
-        "Sidebar navigation",
-        PAGES,
-        key="sidebar_navigation",
-        on_change=sidebar_changed,
-        label_visibility="collapsed"
-    )
-
-    st.divider()
-
-    st.markdown("#### WORKSPACE")
-
-    st.button(
-        "＋ New conversation",
-        key="sidebar_new_chat",
-        use_container_width=True,
-        on_click=start_new_chat
-    )
-
-    render_html("""
-    <div class="sidebar-model">
-
-        <div class="sidebar-model-label">
-            ACTIVE MODEL
-        </div>
-
-        <div class="sidebar-model-name">
-            Qwen 2.5
-        </div>
-
-        <div class="sidebar-model-info">
-            0.5B Instruct · CPU
-        </div>
-
-    </div>
-    """)
-
-    st.divider()
-
-    st.caption(
-        f"Current chat: {len(st.session_state.messages)} messages"
-    )
-
-    st.caption(
-        f"Saved chats: {len(st.session_state.conversations)}"
-    )
-
-    st.caption("NOVA AI · VERSION 1.0")
 
 
 # =========================================================
 # TOP NAVIGATION
 # =========================================================
 
-nav_col, status_col = st.columns([5, 1.4])
+nav_columns = st.columns(5)
 
-with nav_col:
+for index, page_name in enumerate(PAGES):
 
-    st.radio(
-        "Top navigation",
-        PAGES,
-        key="top_navigation",
-        horizontal=True,
-        on_change=top_changed,
-        label_visibility="collapsed"
-    )
+    with nav_columns[index]:
 
-with status_col:
+        if st.button(
+            page_name,
+            key=f"nova_nav_{index}",
+            use_container_width=True,
+            type=(
+                "primary"
+                if st.session_state.page == page_name
+                else "secondary"
+            )
+        ):
 
-    render_html("""
-    <div style="text-align:right;padding-top:8px;">
-
-        <span class="status">
-            ● WORKSPACE
-        </span>
-
-    </div>
-    """)
+            st.session_state.page = page_name
+            st.rerun()
 
 st.divider()
 
@@ -738,11 +614,9 @@ if (
 ):
 
     queued_prompt = st.session_state.pending_prompt
-
     st.session_state.pending_prompt = None
 
     run_prompt(queued_prompt)
-
     st.rerun()
 
 
@@ -772,10 +646,11 @@ if st.session_state.page == "Workspace":
     </div>
     """)
 
+    render_bio()
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
-
         metric_card(
             "✦",
             "CURRENT CHAT MESSAGES",
@@ -783,7 +658,6 @@ if st.session_state.page == "Workspace":
         )
 
     with col2:
-
         metric_card(
             "◈",
             "SAVED CONVERSATIONS",
@@ -791,7 +665,6 @@ if st.session_state.page == "Workspace":
         )
 
     with col3:
-
         metric_card(
             "⚡",
             "SESSION REQUESTS",
@@ -901,7 +774,6 @@ elif st.session_state.page == "Code Studio":
     left, right = st.columns(2)
 
     with left:
-
         feature_card(
             "⌨",
             "Build and generate",
@@ -909,7 +781,6 @@ elif st.session_state.page == "Code Studio":
         )
 
     with right:
-
         feature_card(
             "⚙",
             "Debug and explain",
@@ -922,13 +793,7 @@ elif st.session_state.page == "Code Studio":
 
         st.selectbox(
             "Programming language",
-            [
-                "Python",
-                "C++",
-                "Java",
-                "JavaScript",
-                "SQL"
-            ],
+            ["Python", "C++", "Java", "JavaScript", "SQL"],
             key="code_language"
         )
 
@@ -958,11 +823,8 @@ elif st.session_state.page == "Code Studio":
             on_click=submit_code_studio_request
         )
 
-    if st.session_state.get("code_form_error"):
-
-        st.warning(
-            st.session_state.code_form_error
-        )
+    if st.session_state.code_form_error:
+        st.warning(st.session_state.code_form_error)
 
 
 # =========================================================
@@ -1052,11 +914,8 @@ elif st.session_state.page == "Knowledge Hub":
             on_click=submit_knowledge_request
         )
 
-    if st.session_state.get("knowledge_form_error"):
-
-        st.warning(
-            st.session_state.knowledge_form_error
-        )
+    if st.session_state.knowledge_form_error:
+        st.warning(st.session_state.knowledge_form_error)
 
 
 # =========================================================
@@ -1067,7 +926,7 @@ elif st.session_state.page == "History":
 
     section_title(
         "◷ Conversation History",
-        "Open, export or delete conversations saved on this computer."
+        "Open, export or delete conversations saved by this application."
     )
 
     st.button(
@@ -1099,10 +958,7 @@ elif st.session_state.page == "History":
                     f"Last updated: {conversation.get('updated', 'Unknown')}"
                 )
 
-                messages = conversation.get(
-                    "messages",
-                    []
-                )
+                messages = conversation.get("messages", [])
 
                 preview = next(
                     (
@@ -1114,7 +970,6 @@ elif st.session_state.page == "History":
                 )
 
                 if preview:
-
                     st.write(
                         preview[:180]
                         + ("..." if len(preview) > 180 else "")
@@ -1236,8 +1091,8 @@ elif st.session_state.page == "Settings":
     st.markdown("### Conversation data")
 
     st.caption(
-        "Conversation history is stored locally in "
-        "data/conversations.json."
+        "Conversation history is stored by the application. "
+        "On Streamlit Community Cloud, local file storage may not persist."
     )
 
     st.button(
@@ -1248,12 +1103,18 @@ elif st.session_state.page == "Settings":
 
     st.divider()
 
-    st.markdown("### About NOVA AI")
+    st.markdown("### ✦ About NOVA AI")
 
-    st.write("NOVA AI · Intelligent Workspace")
+    render_bio()
+
+    st.markdown("**Technology stack**")
 
     st.write(
-        "Streamlit frontend · Qwen 2.5 0.5B Instruct · Python"
+        "Python · Streamlit · Hugging Face Transformers · Qwen 2.5"
+    )
+
+    st.caption(
+        "NOVA AI · Intelligent Workspace · Version 1.0"
     )
 
 
@@ -1265,6 +1126,10 @@ render_html("""
 <div class="nova-footer">
 
     ✦ NOVA AI · INTELLIGENT WORKSPACE
+
+    <br><br>
+
+    THINK SMARTER · EXPLORE FURTHER
 
     <br><br>
 
